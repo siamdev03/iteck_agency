@@ -1,0 +1,864 @@
+/* ==========================================
+   0. Global Typography (Video Styled Font)
+========================================== */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #ffffff;
+    color: #111827; /* হালকা কালোর এই শেডটি ভিডিওর মতো লাক্সারি লুক দেবে */
+}
+
+/* হেডলাইনগুলোর জন্য ফন্ট ওয়েট এবং লেটার স্পেসিং পারফেক্ট করা */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em; /* ভিডিওতে অক্ষরের মাঝের গ্যাপ একটু চাপানো ছিল */
+}
+
+/* সাবটাইটেল বা ছোট ক্যাপিটাল টেক্সটের স্পেসিং */
+.letter-spacing-2 {
+    letter-spacing: 2px !important;
+}
+/* Color Override (Optional - matching the Iteck blue) */
+:root {
+    --bs-primary: #007bff;
+    --bs-primary-rgb: 0, 123, 255;
+}
+
+
+
+/* ==========================================
+   1. Navbar Hover Dropdown
+========================================== */
+@media (min-width: 992px) {
+    .hover-dropdown:hover .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    
+    .hover-dropdown .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+        margin-top: 0;
+    }
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: var(--bs-primary);
+}
+
+
+/* ==========================================
+   2. Video Pulse / Blinking Play Button
+========================================== */
+.play-btn-wrapper {
+    width: 55px;
+    height: 55px;
+    position: relative;
+    cursor: pointer;
+}
+
+.play-btn {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bs-primary);
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Blinking / Pulshing Effect */
+.pulse-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(var(--bs-primary-rgb), 0.4);
+    border-radius: 50%;
+    z-index: 1;
+    animation: pulse-animation 2s infinite ease-out;
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   3. Hero Section Custom Shapes
+========================================== */
+.blob-image-wrapper {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    overflow: hidden;
+    animation: blob-morph 8s infinite alternate ease-in-out;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.blob-image-wrapper img {
+    height: 500px;
+    object-fit: cover;
+}
+
+/* Smooth organic floating movement for image */
+@keyframes blob-morph {
+    0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    50% { border-radius: 53% 47% 43% 57% / 51% 39% 61% 49%; }
+    100% { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+.iteck-logo-icon {
+    width: 14px;
+    height: 32px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.iteck-logo-icon .logo-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--bs-primary); /* Blue color */
+    border-radius: 50%;
+    display: block;
+}
+
+.iteck-logo-icon .logo-bar {
+    width: 4px;
+    height: 14px;
+    background-color: #000; /* Black color */
+    border-radius: 2px;
+    display: block;
+}
+
+/* Specific position adjustments if needed */
+.iteck-logo-icon .top-dot {
+    margin-bottom: 2px;
+}
+
+.iteck-logo-icon .bottom-dot {
+    margin-top: 2px;
+}
+/* ==========================================
+   3. Hero Section with Background Image
+========================================== */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+    /* ব্যাকগ্রাউন্ড ইমেজের জন্য */
+    background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* ভিডিওর মতো ইমেজটিকে একদম হালকা বা জলছাপ করার জন্য আফটার ইফেক্ট */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* এই সাদা ব্যাকগ্রাউন্ডের অপাসিটি ইমেজটিকে হালকা জলছাপ লুক দেবে */
+    background: rgba(255, 255, 255, 0.93); 
+    z-index: 1;
+}
+
+/* হিরো সেকশনের কন্টেন্ট যেন ইমেজের ওপরে থাকে */
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+/* ==========================================
+   5. About Us / Status Section (Image Style)
+========================================== */
+.about-status-section {
+    /* স্ক্রিনশটের মতো ব্লু গ্রাডিয়েন্ট ব্যাকগ্রাউন্ড */
+    background: linear-gradient(135deg, #0d6efd 0%, #1e90ff 50%, #00bfff 100%);
+}
+
+.border-white-10 {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Quote টেক্সটের জন্য পারফেক্ট সাইজ */
+@media (min-width: 992px) {
+    .quote-text-video {
+        font-size: 3rem; /* display-6 from bootstrap but specifically set here */
+    }
+}
+
+.letter-spacing-2 {
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   6. Premium Hover Button (More About Us)
+========================================== */
+.btn-premium-about {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    z-index: 1;
+    transition: all 0.4s ease;
+}
+
+/* হোভার করার পর ব্যাকগ্রাউন্ডে যে গ্রাডিয়েন্ট আসবে */
+.btn-premium-about::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    /* প্রিমিয়াম ব্লু গ্রাডিয়েন্ট */
+    background: linear-gradient(135deg, #007bff 0%, #1e90ff 100%);
+    z-index: -1;
+    transition: all 0.4s ease;
+}
+
+.btn-premium-about:hover {
+    border-color: transparent;
+    transform: translateY(-3px); /* হালকা উপরে উঠবে */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* প্রিমিয়াম শ্যাডো */
+}
+
+.btn-premium-about:hover::after {
+    width: 100%;
+}
+/* ==========================================
+   7. Services Section with Hover Shadow
+========================================== */
+.services-section {
+    background-color: #ffffff;
+}
+
+/* টাইটেলের জন্য স্পেসিফিক ফন্ট ওয়েট */
+@media (min-width: 992px) {
+    .section-title-video {
+        font-weight: 800 !important;
+    }
+}
+
+.letter-spacing-2 {
+    letter-spacing: 2px;
+}
+
+/* কার্ডের জন্য সাধারণ স্টাইল এবং ট্রানজিশন */
+.transition-hover {
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border-color: rgba(0,0,0,0.05) !important; /* হালকা বর্ডার */
+}
+
+/* কার্ডের ভেতরের সাধারণ শ্যাডো */
+.shadow-sm {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* সার্ভিস নম্বরের জন্য হালকা কালো কালার */
+.text-black-10 {
+    color: rgba(0, 0, 0, 0.07);
+}
+
+/* কার্ডের ভেতরের ব্যাজগুলোর জন্য হালকা কালার */
+.badge.bg-light {
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+    font-weight: 500;
+}
+
+/* ==========================================
+   8. Hover Shadow Effect (Crucial)
+========================================== */
+.transition-hover:hover {
+    border-color: transparent !important; /* হোভার করার পর বর্ডার মুছে যাবে */
+    transform: translateY(-5px); /* হালকা উপরে উঠবে */
+    /* বড় এবং প্রিমিয়াম হোভার শ্যাডো */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important; 
+}
+/* ==========================================
+   9. Why Choose Us (Orbit & Animations)
+========================================== */
+.orbit-wrapper {
+    width: 400px;
+    height: 400px;
+}
+
+/* অরবিট সার্কেলগুলো */
+.orbit-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+}
+.orbit-outer { width: 380px; height: 380px; }
+.orbit-mid { width: 260px; height: 260px; }
+.orbit-inner { width: 140px; height: 140px; }
+
+/* টেক আইকনগুলোর পজিশন ও সাইজ */
+.tech-icon {
+    position: absolute;
+    z-index: 2;
+}
+.icon-inner {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* পজিশন নির্দিষ্ট করা (স্ক্রিনশটের মতো) */
+.icon-shopify { top: 15%; left: 15%; }
+.icon-php { top: 35%; right: 5%; }
+.icon-woo { bottom: 20%; left: 10%; }
+.icon-js { top: 40%; left: 0%; }
+.icon-ios { top: 45%; left: 30%; }
+.icon-react { bottom: 10%; left: 40%; }
+
+/* ছোট ডট সার্কেল */
+.icon-dot-blue { top: 20%; right: 40%; width: 15px; height: 15px; background-color: #00d2ff; border-radius: 50%; }
+.icon-dot-small { bottom: 35%; left: 35%; width: 10px; height: 10px; background-color: #007bff; border-radius: 50%; }
+
+/* ==========================================
+   10. Smooth Jumping (Floating) Effect
+========================================== */
+@keyframes smoothFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); } /* নিচ থেকে ওপরে জাম্প করবে */
+}
+
+/* বিভিন্ন ডিলে দিয়ে ৪টি অ্যানিমেশন যাতে একসাথে সব না নড়ে */
+.float-anim-1 { animation: smoothFloat 2.5s ease-in-out infinite alternate; }
+.float-anim-2 { animation: smoothFloat 3s ease-in-out infinite alternate; animation-delay: 0.5s; }
+.float-anim-3 { animation: smoothFloat 2.7s ease-in-out infinite alternate; animation-delay: 1s; }
+.float-anim-4 { animation: smoothFloat 3.2s ease-in-out infinite alternate; animation-delay: 0.2s; }
+
+
+/* ==========================================
+   11. How We Works - Premium Hover
+========================================== */
+.btn-premium-works {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    /* নরমাল অবস্থায় ভিডিওতে যেমনটা গ্রাডিয়েন্ট লুক ছিল */
+    background: linear-gradient(to right, #2979ff 0%, #00e5ff 100%);
+    border: none;
+    box-shadow: 0 5px 15px rgba(41, 121, 255, 0.3);
+    transition: all 0.4s ease;
+}
+
+.btn-premium-works::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    /* হোভার করলে যে ডার্ক বা আলদা গ্রাডিয়েন্ট আসবে */
+    background: linear-gradient(to right, #0015ff 0%, #2979ff 100%);
+    z-index: -1;
+    transition: all 0.5s ease;
+}
+
+.btn-premium-works:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(41, 121, 255, 0.4);
+}
+
+.btn-premium-works:hover::before {
+    left: 0; /* বাম থেকে ডান দিকে স্লাইড করবে */
+}
+/* ==========================================
+   12. Portfolio Section & Background Pattern
+========================================== */
+.portfolio-section {
+    background-color: #f4f7fa; /* হালকা অফ হোয়াইট ব্যাকগ্রাউন্ড */
+}
+
+/* সার্কিট লাইন ব্যাকগ্রাউন্ড ইমেজের জন্য */
+.bg-circuit-pattern {
+    background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    mix-blend-mode: multiply; /* ডার্ক বা লাইট টোন এলাইন করার জন্য */
+}
+
+.project-card {
+    transition: transform 0.3s ease;
+}
+
+.project-card img {
+    height: 250px;
+    object-fit: cover;
+}
+
+.badge.bg-light {
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+    font-weight: 500;
+}
+
+/* ==========================================
+   13. Custom Swiper Arrows & Dots
+========================================== */
+.custom-arrow {
+    width: 45px;
+    height: 45px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.custom-arrow i {
+    font-size: 16px;
+}
+
+/* ডিফল্ট সুইপার আইকন রিমুভ করার জন্য */
+.swiper-button-next:after, .swiper-button-prev:after {
+    display: none;
+}
+
+/* অ্যারো পজিশন */
+.swiper-button-prev {
+    left: 0;
+}
+.swiper-button-next {
+    right: 0;
+}
+
+/* ৪টি ডট এর কালার চেঞ্জ (স্ক্রিনশটের মতো) */
+.swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background-color: #cbd5e1;
+    opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #0d6efd; /* একটি ডট নীল হবে */
+    width: 25px; /* একটু চ্যাপ্টা বা ওভাল শেপ */
+    border-radius: 5px;
+}
+/* ==========================================
+   14. Testimonial Section
+========================================== */
+.testimonial-bg-pattern {
+    /* স্ক্রিনশটের মতো ডানে বামে ছড়ানো জলছাপ ইমেজের জন্য */
+    background-image: url('https://iteck-html.themescamp.com/assets/img/team/team_shap.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ==========================================
+   15. Premium Play Button Effect
+========================================== */
+.premium-play-btn {
+    width: 65px;
+    height: 65px;
+    text-decoration: none;
+    position: relative;
+    box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.5); /* বুটস্ট্র্যাপ প্রাইমারি ব্লু */
+    transition: all 0.3s ease-in-out;
+}
+
+/* মাউস নিলেই যে প্রিমিয়াম ইফেক্ট চাচ্ছিলেন */
+.premium-play-btn:hover {
+    transform: scale(1.1); /* হালকা বড় হবে */
+    background-color: #0056b3 !important; /* একটু ডার্ক হবে */
+    box-shadow: 0 0 0 15px rgba(13, 110, 253, 0); /* বড় পালস ছড়াবে */
+}
+
+/* রিভিও কার্ড হালকা ট্রানজিশন */
+.review-card {
+    transition: all 0.3s ease;
+    border-color: rgba(0,0,0,0.05) !important;
+}
+
+.review-card:hover {
+    transform: translateX(5px); /* মাউস নিলে হালকা ডান দিকে সরবে */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05) !important;
+}
+/* ==========================================
+   16. Meet Our Expert (Team Section)
+========================================== */
+.team-section {
+    background-color: #ffffff;
+}
+
+/* ব্যাকগ্রাউন্ড প্যাটার্নের পজিশন */
+.team-bg-pattern {
+    
+    background-size: cover;
+    background-position: right center;
+    mix-blend-mode: multiply;
+}
+
+/* সোশ্যাল আইকনগুলোর সাইজ এবং হোভার */
+.social-icons .btn-light {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.social-icons .btn-light i {
+    font-size: 13px;
+}
+
+.social-icons .btn-light:hover {
+    background-color: #0d6efd;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* টিম কার্ডের ওপরে মাউস নিলে হালকা জুম ইফেক্ট */
+.team-card {
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover .avatar-wrapper img {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.avatar-wrapper img {
+    transition: all 0.3s ease;
+}
+/* ==========================================
+   17. Our Press Section
+========================================== */
+.press-card {
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+/* মাউস নিলে ইমেজ হালকা জুম হবে */
+.press-card:hover {
+    transform: translateY(-5px);
+}
+
+.press-card img {
+    transition: transform 0.6s ease;
+}
+
+.press-card:hover img {
+    transform: scale(1.08);
+}
+
+/* অ্যারো বাটন কাস্টমাইজেশন */
+.btn-white {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn-white:hover {
+    background-color: #0d6efd;
+    border-color: #0d6efd !important;
+}
+
+.btn-white:hover i {
+    color: #ffffff !important;
+}
+/* ==========================================
+   17. Our Press Section (Updated)
+========================================== */
+/* ==========================================
+   17. Our Press Section (Simillar Image Size)
+========================================== */
+.press-card {
+    cursor: pointer;
+    transition: all 0.4s ease;
+    background-color: #fff;
+    /* কার্ডের টোটাল হাইট (ইমেজ + টেক্সট) */
+    height: 400px; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* ইমেজ কন্টেইনারের ফিক্সড হাইট সেট করা */
+.press-card .image-container {
+    width: 100%;
+    height: 250px; /* ইমেজের হাইট ২৫০ পিক্সেল ফিক্সড থাকবে */
+    overflow: hidden;
+}
+
+.press-card img {
+    width: 100%;
+    height: 100%;
+    /* এটি ইমেজকে ২৫০ পিক্সেল হাইটে ফিট করবে, চ্যাপ্টা না করে */
+    object-fit: cover !important; 
+    transition: transform 0.6s ease;
+}
+
+/* হোভার করলে ইমেজ জুম ইফেক্ট */
+.press-card:hover img {
+    transform: scale(1.1);
+}
+
+/* কন্টেন্ট সেকশন (টেক্সট) */
+.press-card .position-absolute {
+    /* ইমেজ ২৫০ পিক্সেল, বাকি ১৫০ পিক্সেল টেক্সটের জন্য */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* লেখার নিচের গ্রাডিয়েন্ট */
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 70%, transparent 100%) !important;
+    padding: 20px !important;
+}
+/* ==========================================
+   18. Contact / Consultancy Section
+========================================== */
+.contact-section {
+    /* স্ক্রিনশটের মতো ব্লু গ্রাডিয়েন্ট ব্যাকগ্রাউন্ড */
+    background: linear-gradient(135deg, #0d6efd 0%, #1e90ff 50%, #00bfff 100%);
+}
+
+.border-white-10 {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Quote টেক্সটের জন্য পারফেক্ট সাইজ */
+@media (min-width: 992px) {
+    .quote-text-video {
+        font-size: 3rem; /* display-6 from bootstrap but specifically set here */
+    }
+}
+
+.letter-spacing-2 {
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   19. Premium Hover Button (Get Direction)
+========================================== */
+.btn-premium-about {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    z-index: 1;
+    transition: all 0.4s ease;
+}
+
+/* হোভার করার পর ব্যাকগ্রাউন্ডে যে গ্রাডিয়েন্ট আসবে */
+.btn-premium-about::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    /* প্রিমিয়াম ব্লু গ্রাডিয়েন্ট */
+    background: linear-gradient(135deg, #007bff 0%, #1e90ff 100%);
+    z-index: -1;
+    transition: all 0.4s ease;
+}
+
+.btn-premium-about:hover {
+    border-color: transparent;
+    transform: translateY(-3px); /* হালকা উপরে উঠবে */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* প্রিমিয়াম শ্যাডো */
+}
+
+.btn-premium-about:hover::after {
+    width: 100%;
+}
+
+/* ==========================================
+   20. Contact Form (Image Style)
+========================================== */
+.contact-form {
+    border: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important; /* মডার্ন শ্যাডো */
+}
+
+.contact-form .form-control, .contact-form .form-select {
+    border: 1px solid rgba(0, 0, 0, 0.05); /* হালকা বর্ডার */
+    border-radius: 5px;
+    padding: 15px !important;
+    font-size: 14px;
+}
+
+.contact-form .form-control:focus, .contact-form .form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.1);
+}
+/* ==========================================
+   21. Footer Section
+========================================== */
+.footer-links a {
+    transition: all 0.3s ease;
+}
+
+/* লিঙ্কগুলোতে মাউস নিলে সাদা হওয়া এবং ডানদিকে একটু সরে যাওয়া */
+.footer-links a:hover {
+    color: #ffffff !important;
+    padding-left: 5px;
+}
+
+/* সোশাল আইকন হোভার */
+.footer-socials .btn-dark {
+    background-color: #161c2d;
+    border-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.footer-socials .btn-dark:hover {
+    background-color: #0d6efd;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* নিউজল্যাটার ইনপুট ফিল্ড কাস্টমাইজেশন */
+.newsletter-form .form-control {
+    background-color: #1a2234 !important;
+    color: #ffffff !important;
+}
+
+.newsletter-form .form-control::placeholder {
+    color: #4a5a75;
+}
+
+.newsletter-form .form-control:focus {
+    box-shadow: none;
+    border: 1px solid #0d6efd !important;
+}
+
+/* ==========================================
+   22. Premium Subscribe Button Hover
+========================================== */
+.btn-premium-subscribe {
+    background-color: #0d6efd;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.4s ease;
+}
+
+/* ব্যাকগ্রাউন্ড শাইন ইফেক্ট */
+.btn-premium-subscribe::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    z-index: -1;
+    transition: all 0.5s ease;
+}
+
+.btn-premium-subscribe:hover {
+    background-color: #0056b3; /* ডার্ক ব্লু কালার */
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4); /* প্রিমিয়াম গ্লো */
+    transform: translateY(-1px);
+}
+
+.btn-premium-subscribe:hover::before {
+    left: 100%; /* শাইন ইফেক্টটি বাম থেকে ডানে চলে যাবে */
+}
+/* ==========================================
+   Portfolio Section Custom Styling
+========================================== */
+.portfolio-section {
+    background-color: #f4f7fa; /* হালকা অফ হোয়াইট ব্যাকগ্রাউন্ড */
+}
+
+/* সার্কিট লাইন ব্যাকগ্রাউন্ড প্যাটার্নের জন্য */
+.bg-circuit-pattern {
+    mix-blend-mode: multiply; /* ডার্ক বা লাইট টোন এলাইন করার জন্য */
+}
+
+/* কার্ডের ভেতরের ব্যাজগুলোর জন্য হালকা কালার */
+.badge.bg-light {
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+    font-weight: 500;
+}
+
+/* ==========================================
+   Custom Swiper Arrows & Dots
+========================================== */
+.custom-arrow {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.custom-arrow i {
+    font-size: 14px;
+}
+
+.custom-arrow:hover {
+    background-color: #0d6efd !important; /* হোভার করলে নীল হবে */
+    border-color: #0d6efd;
+}
+.custom-arrow:hover i {
+    color: #ffffff !important; /* হোভার করলে আইকন সাদা হবে */
+}
+
+/* ডিফল্ট সুইপার আইকন রিমুভ করার জন্য */
+.swiper-button-next:after, .swiper-button-prev:after {
+    display: none;
+}
+
+/* অ্যারো পজিশন (স্ক্রিনশটের মতো ডানে-বামে) */
+.swiper-button-prev {
+    left: 20px;
+}
+.swiper-button-next {
+    right: 20px;
+}
+
+/* ৪টি ডট এর কালার চেঞ্জ (স্ক্রিনশটের মতো) */
+.swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background-color: #cbd5e1;
+    opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #0d6efd; /* একটি ডট নীল হবে */
+    width: 20px; /* একটু চ্যাপ্টা বা ওভাল শেপ */
+    border-radius: 4px;
+}
